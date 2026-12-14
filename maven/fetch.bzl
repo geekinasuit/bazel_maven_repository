@@ -52,7 +52,7 @@ fetch_artifact = repository_rule(
         "config": attr.string(mandatory = True),
         "_kramer_exec": attr.label(
             executable = True,
-            cfg = "host",
+            cfg = "exec",
             default = Label("//maven:kramer-resolve.jar"),
             allow_single_file = True,
         ),

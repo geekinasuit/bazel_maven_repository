@@ -81,7 +81,7 @@ raw_jvm_import = rule(
             executable = True,
             allow_files = True,
             default = Label("@bazel_maven_repository_jetifier//:jetifier_standalone"),
-            cfg = "host",
+            cfg = "exec",
         ),
     },
     implementation = _raw_jvm_import,
