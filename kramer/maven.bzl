@@ -16,7 +16,11 @@
 load("@maven_repository_rules//maven:maven.bzl", "maven_repository_specification")
 
 # Kotlin stdlib/reflect version kramer links against; matches the rules_kotlin default compiler.
-KOTLIN_VERSION = "1.9.23"
+KOTLIN_VERSION = "2.5.0"
+
+# Since Kotlin 2.x, kotlin-stdlib-common is published as a POM with no jar, and JVM code does not
+# need it. Artifacts that depend on it exclude it.
+_NO_STDLIB_COMMON = ["org.jetbrains.kotlin:kotlin-stdlib-common"]
 
 def _maven_deps_impl(_module_ctx):
     maven_repository_specification(
@@ -24,7 +28,7 @@ def _maven_deps_impl(_module_ctx):
 
         # The artifact spec list.
         artifacts = {
-            "com.github.ajalt:clikt:2.7.1": {"insecure": True},
+            "com.github.ajalt:clikt:2.7.1": {"insecure": True, "exclude": _NO_STDLIB_COMMON},
             "com.google.code.findbugs:jsr305:3.0.2": {"insecure": True},
             "com.google.errorprone:error_prone_annotations:2.3.1": {"insecure": True},
             "com.google.guava:guava:27.1-jre": {
@@ -44,7 +48,7 @@ def _maven_deps_impl(_module_ctx):
             "com.squareup.moshi:moshi:1.9.2": {"insecure": True},
             "com.squareup.moshi:moshi-kotlin:1.9.2": {"insecure": True},
             "com.squareup.okhttp3:okhttp:4.4.1": {"insecure": True},
-            "com.squareup.okio:okio:2.4.3": {"insecure": True},
+            "com.squareup.okio:okio:2.4.3": {"insecure": True, "exclude": _NO_STDLIB_COMMON},
             "com.squareup.tools.build:maven-archeologist:0.0.8": {"insecure": True},
             "junit:junit:4.13": {
                 "insecure": True,
@@ -68,9 +72,11 @@ def _maven_deps_impl(_module_ctx):
             "org.codehaus.plexus:plexus-utils:3.2.1": {"insecure": True},
             "org.hamcrest:hamcrest-core:1.3": {"insecure": True},
             "org.jetbrains.kotlin:kotlin-reflect:%s" % KOTLIN_VERSION: {"insecure": True},
-            "org.jetbrains.kotlin:kotlin-stdlib-common:%s" % KOTLIN_VERSION: {"insecure": True},
             "org.jetbrains.kotlin:kotlin-stdlib:%s" % KOTLIN_VERSION: {"insecure": True},
-            "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.3.5": {"insecure": True},
+            "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.3.5": {
+                "insecure": True,
+                "exclude": _NO_STDLIB_COMMON,
+            },
             "org.jetbrains:annotations:13.0": {"insecure": True},
         },
         repository_urls = {

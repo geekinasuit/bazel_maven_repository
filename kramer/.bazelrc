@@ -4,6 +4,8 @@ common --lockfile_mode=off
 # Pin the Java runtime tests execute under: the JUnit runner still installs a SecurityManager,
 # which JDK 18+ refuses.
 build --java_runtime_version=remotejdk_17
+# The Kotlin compiler runs on the build tools' JDK, which defaults to 11; it needs 17 or later.
+build --tool_java_runtime_version=remotejdk_17
 
 test --test_output=errors
 test --verbose_failures
