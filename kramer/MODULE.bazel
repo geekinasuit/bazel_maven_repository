@@ -1,0 +1,16 @@
+module(name = "kramer")
+
+# The rules and the checked-in kramer jar from this repository rather than a published release.
+bazel_dep(name = "maven_repository_rules", version = "0.0.0")
+
+local_path_override(
+    module_name = "maven_repository_rules",
+    path = "..",
+)
+
+bazel_dep(name = "rules_java", version = "7.6.5")
+bazel_dep(name = "rules_kotlin", version = "1.9.6")
+
+maven_deps = use_extension("//:maven.bzl", "maven_deps")
+
+use_repo(maven_deps, "maven")
