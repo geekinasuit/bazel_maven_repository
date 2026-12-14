@@ -78,7 +78,7 @@ _generate_maven_repository = repository_rule(
         "maven_rules_repository": attr.string(mandatory = False, default = "maven_repository_rules"),
         "_kramer_exec": attr.label(
             executable = True,
-            cfg = "host",
+            cfg = "exec",
             default = Label("//maven:kramer-resolve.jar"),
             allow_single_file = True,
         ),
@@ -246,7 +246,7 @@ def maven_repository_specification(
             # Don't use the un-parsed spec, because it may have the type which we shouldn't have.
             artifact = artifact_struct.original_spec,
             sha256 = sha256,
-            config = config.to_json(),
+            config = json.encode(config),
         )
 
     specification = struct(
@@ -262,7 +262,7 @@ def maven_repository_specification(
 
     _generate_maven_repository(
         name = name,
-        specification = specification.to_json(),
-        config = config.to_json(),
+        specification = json.encode(specification),
+        config = json.encode(config),
         fetch_threads = fetch_threads,
     )
