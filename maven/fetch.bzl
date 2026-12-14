@@ -13,7 +13,6 @@
 load(":exec.bzl", "exec")
 
 def _fetch_artifact_impl(ctx):
-    repository_root_path = ctx.path(".")
     verbosity = int(ctx.os.environ.get("BAZEL_MAVEN_VERBOSITY", "0"))
     ctx.file("WORKSPACE", "workspace(name = \"{name}\")".format(name = ctx.name))
     spec = ":".join(ctx.attr.artifact.split(":")[0:3])  # Strip extra artifact elements.
@@ -23,7 +22,7 @@ def _fetch_artifact_impl(ctx):
     args = [
         exec.java_bin(ctx),
         "-jar",
-        exec.exec_jar(ctx.path("."), ctx.attr._kramer_exec),
+        ctx.path(ctx.attr._kramer_exec),
     ]
     if verbosity > 1:
         args.append("--verbose")

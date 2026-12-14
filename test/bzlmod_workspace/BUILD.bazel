@@ -1,0 +1,13 @@
+java_test(
+    name = "ConsumerTest",
+    srcs = ["ConsumerTest.java"],
+    test_class = "ConsumerTest",
+    deps = [
+        # rules_jvm_external-style alias.
+        "@maven//:com_google_guava_guava",
+        # Provided by a build_snippet, with an annotation processor plugin.
+        "@maven//com/google/auto/value",
+        # Default-target form: the artifact id is the last path segment.
+        "@maven//junit",
+    ],
+)
