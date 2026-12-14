@@ -1,0 +1,12 @@
+module(name = "bzlmod_workspace")
+
+bazel_dep(name = "maven_repository_rules", version = "0.0.0")
+
+local_path_override(
+    module_name = "maven_repository_rules",
+    path = "../..",
+)
+
+maven_deps = use_extension("//:maven.bzl", "maven_deps")
+
+use_repo(maven_deps, "maven")

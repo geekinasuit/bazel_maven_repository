@@ -23,10 +23,6 @@ def _java_executable(ctx):
         return ctx.which("java")
     fail("Cannot obtain java binary")
 
-def _exec_jar(root, label):
-    return "%s/../%s/%s/%s" % (root, label.workspace_name, label.package, label.name)
-
 exec = struct(
     java_bin = _java_executable,
-    exec_jar = _exec_jar,
 )

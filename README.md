@@ -17,6 +17,7 @@ Prerelease: `2.0.0-alpha-5`
 **[Table of Contents](http://tableofcontent.eu)**
 
   * [Overview](#overview)
+  * [Using bzlmod](#using-bzlmod)
   * [Supported Types](#supported-types)
   * [Inter-artifact dependencies](#inter-artifact-dependencies)
   * [Coordinate Translation](#coordinate-translation)
@@ -71,6 +72,58 @@ a repository.
 > Note: bazel_maven_repository has no workspace dependencies, so adding it to your project will not
 > result in any additional bazel repositories to be fetched. However, you specify .aars in your list,
 > you will need the `rules_android` to be declared in your `WORKSPACE`
+
+## Using bzlmod
+
+With bzlmod, you call `maven_repository_specification()` from a module extension in your own
+repository. The function and its arguments are the same as above, and so are the `@maven//...`
+labels.
+
+`MODULE.bazel`:
+
+```python
+bazel_dep(name = "maven_repository_rules", version = "0.0.0")
+git_override(
+    module_name = "maven_repository_rules",
+    remote = "https://github.com/geekinasuit/bazel_maven_repository.git",
+    commit = "<commit sha>",
+)
+
+maven_deps = use_extension("//:maven.bzl", "maven_deps")
+use_repo(maven_deps, "maven")
+```
+
+`maven.bzl` (beside a `BUILD.bazel` file):
+
+```python
+load("@maven_repository_rules//maven:maven.bzl", "maven_repository_specification")
+
+def _maven_deps_impl(module_ctx):
+    maven_repository_specification(
+        name = "maven",
+        artifacts = {
+            "junit:junit:4.13": {"insecure": True, "testonly": True},
+            "org.hamcrest:hamcrest-core:1.3": {"insecure": True, "testonly": True},
+        },
+    )
+
+maven_deps = module_extension(implementation = _maven_deps_impl)
+```
+
+Notes:
+
+- Bazel 9 is not supported yet. CI tests this with Bazel 7.7.1, and it has also been run with
+  8.9.0.
+- Call `maven_repository_specification()` once per module extension. For a second repository,
+  write a second extension.
+- Don't give the `bazel_dep` a different `repo_name`: the generated `BUILD` files load the rules
+  as `@maven_repository_rules`.
+- `git_override` only takes effect in the root module. A module that others depend on can still
+  `bazel_dep` on these rules, but every root module above it has to repeat the override until the
+  rules are released to a registry.
+- `.aar` artifacts are not yet tested with bzlmod. Generated packages that contain one load
+  `@build_bazel_rules_android`, so you would also need a `bazel_dep` on `rules_android` with that
+  `repo_name`.
 
 ## Supported Types
 

@@ -49,7 +49,7 @@ def _generate_maven_repository_impl(ctx):
     args = [
         exec.java_bin(ctx),
         "-jar",
-        exec.exec_jar(workspace_root, ctx.attr._kramer_exec),
+        ctx.path(ctx.attr._kramer_exec),
     ]
     if verbosity > 1:
         args.append("--verbose")

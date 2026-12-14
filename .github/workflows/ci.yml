@@ -14,7 +14,7 @@ on:
 jobs:
   test:
     strategy:
-      # Report every leg; one workspace failing says nothing about the other two.
+      # Report every leg; one workspace failing says nothing about the others.
       fail-fast: false
       matrix:
         os:
@@ -25,6 +25,7 @@ jobs:
           - { dir: ., slug: root }
           - { dir: test/test_workspace, slug: tw }
           - { dir: kramer, slug: kramer }
+          - { dir: test/bzlmod_workspace, slug: bzlmod }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
@@ -43,7 +44,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.m2/repository
-          key: m2-${{ runner.os }}-${{ matrix.workspace.slug }}-${{ hashFiles('**/WORKSPACE', '**/*.bzl', 'maven/kramer-resolve.jar') }}
+          key: m2-${{ runner.os }}-${{ matrix.workspace.slug }}-${{ hashFiles('**/WORKSPACE', '**/MODULE.bazel', '**/*.bzl', 'maven/kramer-resolve.jar') }}
           restore-keys: |
             m2-${{ runner.os }}-${{ matrix.workspace.slug }}-
             m2-${{ runner.os }}-

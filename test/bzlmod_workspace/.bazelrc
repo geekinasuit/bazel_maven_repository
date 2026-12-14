@@ -1,0 +1,9 @@
+# This workspace covers bzlmod consumers, so WORKSPACE is off: nothing may resolve through it.
+common --enable_bzlmod
+common --noenable_workspace
+common --lockfile_mode=off
+
+build --java_runtime_version=remotejdk_17
+test --test_output=errors
+
+try-import %workspace%/user.bazelrc
