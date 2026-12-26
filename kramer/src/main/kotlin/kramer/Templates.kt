@@ -34,7 +34,7 @@ internal fun aarArtifactTemplate(prefix: String, jars: List<Path>): String {
 
   return """
     package(default_visibility = ["//visibility:public"])
-    exports_files(["AndroidManifest.xml"] + glob(["libs/*.jar"]))
+    exports_files(["AndroidManifest.xml"] + glob(["libs/*.jar"], allow_empty = True))
 
     filegroup(
         name = "$prefix",
@@ -44,17 +44,17 @@ internal fun aarArtifactTemplate(prefix: String, jars: List<Path>): String {
 
     filegroup(
         name = "resources",
-        srcs = glob(["res/**/*"])
+        srcs = glob(["res/**/*"], allow_empty = True)
     )
 
     filegroup(
         name = "assets",
-        srcs = glob(["assets/**/*"])
+        srcs = glob(["assets/**/*"], allow_empty = True)
     )
 
     filegroup(
         name = "proguard",
-        srcs = glob(["proguard.txt"])
+        srcs = glob(["proguard.txt"], allow_empty = True)
     )
     """.trimIndent()
 }
