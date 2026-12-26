@@ -36,6 +36,7 @@ class DeployJarSmokeTest {
     )
       .redirectOutput(stdout)
       .redirectError(stderr)
+    builder.environment().remove("BAZEL_MAVEN_SETTINGS")
     builder.environment().putAll(env)
     val exitCode = builder.start().waitFor()
     return Result(exitCode, stdout.readText(), stderr.readText())
@@ -75,6 +76,19 @@ class DeployJarSmokeTest {
 
     assertWithMessage(result.toString()).that(result.exitCode).isEqualTo(1)
     assertThat(result.stderr).contains("does not exist")
+  }
+
+  /** A failure raised by the command itself, after the options have parsed. */
+  @Test fun rejectedSpecificationExitsNonZero() {
+    val result = runJar(
+      "--config=${configDir.resolve("kramer-config.json")}",
+      "gen-maven-repo",
+      "--workspace=${tmpDir.resolve("workspace")}",
+      "--specification=${configDir.resolve("test-overconfigured-config.json")}"
+    )
+
+    assertWithMessage(result.toString()).that(result.exitCode).isEqualTo(1)
+    assertThat(result.stdout).contains("ERROR: Invalid config: ")
   }
 
   @Test fun readsSettingsFileFromEnvironment() {
