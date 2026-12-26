@@ -1,8 +1,7 @@
 # WORKSPACE-only for now; bzlmod migration is tracked separately.
 common --noenable_bzlmod
-# Pin the Java runtime tests execute under: the JUnit runner still installs a SecurityManager,
-# which JDK 18+ refuses.
-build --java_runtime_version=remotejdk_17
+# Pin the Java runtime tests execute under, so it does not depend on the host's JDK.
+build --java_runtime_version=remotejdk_21
 
 build --strategy=KotlinCompile=worker
 test --test_output=errors
