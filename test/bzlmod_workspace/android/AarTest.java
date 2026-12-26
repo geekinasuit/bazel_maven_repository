@@ -31,8 +31,17 @@ public class AarTest {
 
   @Test
   public void aarResourcesAreInTheApk() throws IOException {
+    // A layout the .aar ships for one API level only, so the packager cannot drop it in favor of
+    // a newer variant.
+    String layout = "res/layout/custom_dialog.xml";
     try (ZipFile apk = new ZipFile(APK)) {
-      assertNotNull(apk.getEntry("res/layout/notification_action.xml"));
+      StringBuilder resources = new StringBuilder();
+      for (ZipEntry entry : Collections.list(apk.entries())) {
+        if (entry.getName().startsWith("res/")) {
+          resources.append("\n  ").append(entry.getName());
+        }
+      }
+      assertNotNull(layout + " is not in the APK, which has:" + resources, apk.getEntry(layout));
     }
   }
 
