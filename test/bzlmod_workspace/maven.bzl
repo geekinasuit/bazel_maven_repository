@@ -43,9 +43,21 @@ def _maven_deps_impl(_module_ctx):
             "org.checkerframework:checker-compat-qual:2.5.5": {"insecure": True},
             "org.codehaus.mojo:animal-sniffer-annotations:1.14": {"insecure": True},
             "org.hamcrest:hamcrest-core:1.3": {"insecure": True, "testonly": True},
+
+            # An .aar artifact with resources and .aar dependencies, and its closure.
+            "androidx.core:core:1.1.0": {"insecure": True},
+            "androidx.annotation:annotation:1.1.0": {"insecure": True},
+            "androidx.arch.core:core-common:2.0.0": {"insecure": True},
+            "androidx.lifecycle:lifecycle-common:2.0.0": {"insecure": True},
+            "androidx.collection:collection:1.0.0": {"insecure": True},
+            "androidx.lifecycle:lifecycle-runtime:2.0.0": {"insecure": True},
+            "androidx.versionedparcelable:versionedparcelable:1.1.0": {"insecure": True},
         },
         generate_rules_jvm_compatability_targets = True,
-        repository_urls = {"central": "https://repo1.maven.org/maven2"},
+        repository_urls = {
+            "central": "https://repo1.maven.org/maven2",
+            "google": "https://dl.google.com/dl/android/maven2",
+        },
         use_jetifier = True,
     )
 

@@ -121,9 +121,29 @@ Notes:
 - `git_override` only takes effect in the root module. A module that others depend on can still
   `bazel_dep` on these rules, but every root module above it has to repeat the override until the
   rules are released to a registry.
-- `.aar` artifacts are not yet tested with bzlmod. Generated packages that contain one load
-  `@build_bazel_rules_android`, so you would also need a `bazel_dep` on `rules_android` with that
-  `repo_name`.
+- For `.aar` artifacts you also need `rules_android`, with the `repo_name` shown below, because
+  generated packages that contain one load `@build_bazel_rules_android`. See
+  `test/bzlmod_workspace` for a complete example. The Android SDK is found through
+  `ANDROID_HOME`.
+
+  ```python
+  bazel_dep(name = "rules_android", version = "0.7.3", repo_name = "build_bazel_rules_android")
+
+  android_sdk = use_extension(
+      "@build_bazel_rules_android//rules/android_sdk_repository:rule.bzl",
+      "android_sdk_repository_extension",
+  )
+  android_sdk.configure(api_level = 35)  # an SDK platform you have installed
+  use_repo(android_sdk, "androidsdk")
+
+  register_toolchains(
+      "@androidsdk//:sdk-toolchain",
+      "@androidsdk//:all",
+  )
+  ```
+
+  `rules_android` builds its tools from source. `test/bzlmod_workspace/.bazelrc` has the
+  Java 17 and C++17 settings this is tested with.
 
 ## Supported Types
 
@@ -131,8 +151,8 @@ Currently `.aar` and `.jar` artifacts are supported.  OSGI bundles are supported
 are normal `.jar` artifacts (which they are, just have a packaging property of `bundle` and some
 extra metadata in `META-INF` of the `.jar` file).
 
-`.aar` artifacts should be specified as `"some.group:some-artifact:1.0:aar"` (just append `:aar`
-onto the artifact spec string). 
+`.aar` artifacts are specified like any other, as `"some.group:some-artifact:1.0"`. The
+packaging is read from the artifact's POM.
 
 For any other types, please file a feature request, or supply a pull request.  So long as there
 exists a proper bazel import or library rule to bring the artifact's file into bazel's dependency

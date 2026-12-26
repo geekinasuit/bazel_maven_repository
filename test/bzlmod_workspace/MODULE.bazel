@@ -7,6 +7,22 @@ local_path_override(
     path = "../..",
 )
 
+# Generated packages for .aar artifacts load @build_bazel_rules_android, so the name is required.
+bazel_dep(name = "rules_android", version = "0.7.3", repo_name = "build_bazel_rules_android")
+
+# The SDK is found through ANDROID_HOME.
+android_sdk = use_extension(
+    "@build_bazel_rules_android//rules/android_sdk_repository:rule.bzl",
+    "android_sdk_repository_extension",
+)
+android_sdk.configure(api_level = 35)
+use_repo(android_sdk, "androidsdk")
+
+register_toolchains(
+    "@androidsdk//:sdk-toolchain",
+    "@androidsdk//:all",
+)
+
 maven_deps = use_extension("//:maven.bzl", "maven_deps")
 
 use_repo(maven_deps, "maven")
