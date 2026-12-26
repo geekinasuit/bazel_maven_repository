@@ -29,28 +29,24 @@ def _maven_deps_impl(_module_ctx):
         # The artifact spec list.
         artifacts = {
             "com.github.ajalt:clikt:2.7.1": {"insecure": True, "exclude": _NO_STDLIB_COMMON},
-            "com.google.code.findbugs:jsr305:3.0.2": {"insecure": True},
-            "com.google.errorprone:error_prone_annotations:2.3.1": {"insecure": True},
-            "com.google.guava:guava:27.1-jre": {
+            "com.google.errorprone:error_prone_annotations:2.52.0": {"insecure": True},
+            "com.google.guava:failureaccess:1.0.3": {"insecure": True},
+            "com.google.guava:guava:33.8.0-jre": {
                 "insecure": True,
-                "exclude": [
-                    "com.google.guava:failureaccess",
-                    "com.google.guava:listenablefuture",
-                ],
+                "exclude": ["com.google.guava:listenablefuture"],
             },
-            "com.google.j2objc:j2objc-annotations:1.1": {"insecure": True},
-            "com.google.truth:truth:1.0": {
+            "com.google.j2objc:j2objc-annotations:3.1": {"insecure": True},
+            "com.google.truth:truth:1.4.5": {
                 "insecure": True,
                 "testonly": True,
                 "exclude": ["com.google.auto.value:auto-value-annotations"],
             },
-            "com.googlecode.java-diff-utils:diffutils:1.3.0": {"insecure": True},
             "com.squareup.moshi:moshi:1.9.2": {"insecure": True},
             "com.squareup.moshi:moshi-kotlin:1.9.2": {"insecure": True},
             "com.squareup.okhttp3:okhttp:4.4.1": {"insecure": True},
             "com.squareup.okio:okio:2.4.3": {"insecure": True, "exclude": _NO_STDLIB_COMMON},
             "com.squareup.tools.build:maven-archeologist:0.0.8": {"insecure": True},
-            "junit:junit:4.13": {
+            "junit:junit:4.13.2": {
                 "insecure": True,
                 "testonly": True,
             },
@@ -65,19 +61,15 @@ def _maven_deps_impl(_module_ctx):
                 ],
             },
             "org.apache.maven:maven-model:3.6.3": {"insecure": True},
-            "org.checkerframework:checker-compat-qual:2.5.5": {"insecure": True},
-            "org.checkerframework:checker-qual:2.5.2": {"insecure": True},
-            "org.codehaus.mojo:animal-sniffer-annotations:1.17": {"insecure": True},
             "org.codehaus.plexus:plexus-interpolation:1.25": {"insecure": True},
             "org.codehaus.plexus:plexus-utils:3.2.1": {"insecure": True},
             "org.hamcrest:hamcrest-core:1.3": {"insecure": True},
             "org.jetbrains.kotlin:kotlin-reflect:%s" % KOTLIN_VERSION: {"insecure": True},
             "org.jetbrains.kotlin:kotlin-stdlib:%s" % KOTLIN_VERSION: {"insecure": True},
-            "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.3.5": {
-                "insecure": True,
-                "exclude": _NO_STDLIB_COMMON,
-            },
-            "org.jetbrains:annotations:13.0": {"insecure": True},
+            "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0": {"insecure": True},
+            "org.jetbrains:annotations:23.0.0": {"insecure": True},
+            "org.jspecify:jspecify:1.0.1": {"insecure": True},
+            "org.ow2.asm:asm:9.8": {"insecure": True, "testonly": True},
         },
         repository_urls = {
             "central": "https://repo1.maven.org/maven2",
