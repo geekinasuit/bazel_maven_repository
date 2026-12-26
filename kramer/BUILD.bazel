@@ -12,6 +12,14 @@
 # the License.
 #
 
+load("@rules_kotlin//kotlin:core.bzl", "define_kt_toolchain")
+
+# Without this, rules_kotlin compiles for Java 1.8. Registered in MODULE.bazel.
+define_kt_toolchain(
+    name = "kotlin_toolchain",
+    jvm_target = "21",
+)
+
 # `bazel build //:kramer_bin_deploy.jar` builds the self-contained jar that is checked in as
 # maven/kramer-resolve.jar.
 java_binary(

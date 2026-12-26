@@ -4,8 +4,10 @@ import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
 import org.junit.After
 import org.junit.Test
+import java.io.DataInputStream
 import java.nio.file.Files
 import java.nio.file.Paths
+import java.util.zip.ZipFile
 
 /**
  * Runs the distributable jar the way the repository rules do, with `java -jar`. The other tests
@@ -57,6 +59,17 @@ class DeployJarSmokeTest {
 
     assertWithMessage(result.toString()).that(result.exitCode).isEqualTo(0)
     assertThat(result.stdout).contains("Generated 1 build files in ")
+  }
+
+  /** Class file version 65 is Java 21. Bundled dependencies keep their own, older, targets. */
+  @Test fun kramerClassesTargetJava21() {
+    ZipFile(runfiles.resolve("kramer_bin_deploy.jar").toFile()).use { jar ->
+      DataInputStream(jar.getInputStream(jar.getEntry("kramer/KramerKt.class"))).use { classFile ->
+        classFile.readInt() // magic number
+        classFile.readUnsignedShort() // minor version
+        assertThat(classFile.readUnsignedShort()).isEqualTo(65)
+      }
+    }
   }
 
   @Test fun badOptionExitsNonZeroAndReportsOnStderr() {
