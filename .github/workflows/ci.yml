@@ -44,10 +44,11 @@ jobs:
         if: matrix.workspace.slug == 'tw' || matrix.workspace.slug == 'bzlmod'
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+      # The repository rules run maven/kramer-resolve.jar with this Java.
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
       - name: Mount maven cache
         uses: actions/cache@v4
         with:
