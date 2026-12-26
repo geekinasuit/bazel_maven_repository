@@ -26,7 +26,14 @@ jobs:
           - { dir: test/test_workspace, slug: tw }
           - { dir: kramer, slug: kramer }
           - { dir: test/bzlmod_workspace, slug: bzlmod }
+        # Bzlmod consumers may still be on Bazel 7, so one extra leg runs that workspace on it.
+        include:
+          - os: ubuntu-latest
+            workspace: { dir: test/bzlmod_workspace, slug: bzlmod, bazel: 7.7.1 }
     runs-on: ${{ matrix.os }}
+    env:
+      # Empty means bazelisk reads the workspace's .bazelversion.
+      USE_BAZEL_VERSION: ${{ matrix.workspace.bazel }}
     steps:
       - uses: actions/checkout@v5
       - name: Install the Android SDK components the Android test workspaces need

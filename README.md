@@ -112,8 +112,7 @@ maven_deps = module_extension(implementation = _maven_deps_impl)
 
 Notes:
 
-- Bazel 9 is not supported yet. CI tests this with Bazel 7.7.1, and it has also been run with
-  8.9.0.
+- Bazel 9 is not supported yet. CI tests this with Bazel 7.7.1 and 8.9.0.
 - Call `maven_repository_specification()` once per module extension. For a second repository,
   write a second extension.
 - Don't give the `bazel_dep` a different `repo_name`: the generated `BUILD` files load the rules
