@@ -23,6 +23,17 @@ def _java_executable(ctx):
         return ctx.which("java")
     fail("Cannot obtain java binary")
 
+# Explains a failed run of kramer-resolve.jar when the cause is a Java that cannot load it.
+# The version named here is kramer's jvm_target (kramer/BUILD.bazel); change them together.
+def _java_hint(java, stderr):
+    # What the JVM prints when a class of kramer's own is too new for it. Other code on the same
+    # JVM, such as an agent, can need a different version.
+    if "java.lang.UnsupportedClassVersionError: kramer/" not in stderr:
+        return ""
+    return ("\nThe maven repository rules need Java 21 or later, and %s is older. " +
+            "Point JAVA_HOME at a newer JDK, or unset it and put a newer java on PATH.") % java
+
 exec = struct(
     java_bin = _java_executable,
+    java_hint = _java_hint,
 )

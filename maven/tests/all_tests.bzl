@@ -1,7 +1,8 @@
+load(":exec_test.bzl", exec_tests = "suite")
 load(":sets_test.bzl", set_tests = "suite")
 load("//maven:sets.bzl", "sets")
 
-SUITES = [set_tests]
+SUITES = [exec_tests, set_tests]
 
 def _validate(ctx, suites):
     # Function objects don't have good properties, so we hack it from the string representation.
