@@ -151,8 +151,8 @@ Currently `.aar` and `.jar` artifacts are supported.  OSGI bundles are supported
 are normal `.jar` artifacts (which they are, just have a packaging property of `bundle` and some
 extra metadata in `META-INF` of the `.jar` file).
 
-`.aar` artifacts should be specified as `"some.group:some-artifact:1.0:aar"` (just append `:aar`
-onto the artifact spec string). 
+`.aar` artifacts are specified like any other, as `"some.group:some-artifact:1.0"`. The
+packaging is read from the artifact's POM.
 
 For any other types, please file a feature request, or supply a pull request.  So long as there
 exists a proper bazel import or library rule to bring the artifact's file into bazel's dependency

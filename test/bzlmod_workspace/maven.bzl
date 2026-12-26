@@ -54,7 +54,6 @@ def _maven_deps_impl(_module_ctx):
             "androidx.versionedparcelable:versionedparcelable:1.1.0": {"insecure": True},
         },
         generate_rules_jvm_compatability_targets = True,
-        jetifier_excludes = ["androidx.*:*"],
         repository_urls = {
             "central": "https://repo1.maven.org/maven2",
             "google": "https://dl.google.com/dl/android/maven2",
