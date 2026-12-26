@@ -133,6 +133,7 @@ Notes:
       "@build_bazel_rules_android//rules/android_sdk_repository:rule.bzl",
       "android_sdk_repository_extension",
   )
+  android_sdk.configure(api_level = 35)  # an SDK platform you have installed
   use_repo(android_sdk, "androidsdk")
 
   register_toolchains(
@@ -141,8 +142,8 @@ Notes:
   )
   ```
 
-  `rules_android` builds its tools from source, so your `.bazelrc` also needs Java 17 and
-  C++17. `test/bzlmod_workspace/.bazelrc` has the settings CI uses.
+  `rules_android` builds its tools from source. `test/bzlmod_workspace/.bazelrc` has the
+  Java 17 and C++17 settings this is tested with.
 
 ## Supported Types
 
