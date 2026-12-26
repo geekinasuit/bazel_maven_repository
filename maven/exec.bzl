@@ -26,8 +26,9 @@ def _java_executable(ctx):
 # Explains a failed run of kramer-resolve.jar when the cause is a Java that cannot load it.
 # The version named here is kramer's jvm_target (kramer/BUILD.bazel); change them together.
 def _java_hint(java, stderr):
-    # The form the JVM prints, so a path or message that only mentions the name does not match.
-    if "java.lang.UnsupportedClassVersionError:" not in stderr:
+    # What the JVM prints when a class of kramer's own is too new for it. Other code on the same
+    # JVM, such as an agent, can need a different version.
+    if "java.lang.UnsupportedClassVersionError: kramer/" not in stderr:
         return ""
     return ("\nThe maven repository rules need Java 21 or later, and %s is older. " +
             "Point JAVA_HOME at a newer JDK, or unset it and put a newer java on PATH.") % java
