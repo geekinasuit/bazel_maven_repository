@@ -56,3 +56,14 @@ kt_jvm_test(
         "@maven//junit",
     ],
 )
+
+kt_jvm_test(
+    name = "TemplatesTest",
+    srcs = ["TemplatesTest.kt"],
+    associates = ["//src/main/kotlin/kramer"],
+    test_class = "kramer.TemplatesTest",
+    deps = [
+        "@maven//com/google/truth",
+        "@maven//junit",
+    ],
+)
