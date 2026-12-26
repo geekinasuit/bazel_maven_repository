@@ -25,6 +25,6 @@ kt_jvm_library(
         "@maven//com/squareup/okhttp3:okhttp",
         "@maven//com/squareup/tools/build:maven-archeologist",
         "@maven//org/jetbrains/kotlin:kotlin-stdlib",
-        "@maven//org/jetbrains/kotlinx:kotlinx-coroutines-core",
+        "@maven//org/jetbrains/kotlinx:kotlinx-coroutines-core-jvm",
     ],
 )

@@ -40,7 +40,8 @@ internal val acceptedScopes = setOf("compile", "runtime")
  * Core Library Stuff
  */
 
-fun <K, V> Iterable<Pair<K, V>>.toImmutableListMultimap(): ImmutableListMultimap<K, V> =
+fun <K : Any, V : Any> Iterable<Pair<K, V>>.toImmutableListMultimap():
+  ImmutableListMultimap<K, V> =
   ImmutableListMultimap.Builder<K, V>().apply { forEach { (k, v) -> put(k, v) } }.build()
 
 fun ByteArray.sha256(): String {

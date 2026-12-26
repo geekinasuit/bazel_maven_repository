@@ -421,7 +421,8 @@ class GenerateMavenRepo(
  * Takes key-value pairs (`Pair<A, B>`) performs a collection/indexing on them, and emits the
  * indexed values as a `Pair<A, Collection<B>>` (essentially a list-multimap flow)
  */
-private suspend fun <A, B> Flow<Pair<A, B>>.toListMultimapFlow(): Flow<Entry<A, Collection<B>>> {
+private suspend fun <A : Any, B : Any> Flow<Pair<A, B>>.toListMultimapFlow():
+  Flow<Entry<A, Collection<B>>> {
   return (
     this
       .toList() // Collector
