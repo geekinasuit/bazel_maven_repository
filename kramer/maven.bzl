@@ -72,17 +72,6 @@ def _maven_deps_impl(_module_ctx):
             "org.jetbrains.kotlin:kotlin-stdlib:%s" % KOTLIN_VERSION: {"insecure": True},
             "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.3.5": {"insecure": True},
             "org.jetbrains:annotations:13.0": {"insecure": True},
-            "org.pantsbuild:jarjar:1.7.2": {
-                "insecure": True,
-                "exclude": [
-                    "org.apache.ant:ant",
-                    "org.apache.maven:maven-plugin-api",
-                ],
-            },
-            "org.ow2.asm:asm:7.1": {"insecure": True},
-            "org.ow2.asm:asm-analysis:7.1": {"insecure": True},
-            "org.ow2.asm:asm-commons:7.1": {"insecure": True},
-            "org.ow2.asm:asm-tree:7.1": {"insecure": True},
         },
         repository_urls = {
             "central": "https://repo1.maven.org/maven2",

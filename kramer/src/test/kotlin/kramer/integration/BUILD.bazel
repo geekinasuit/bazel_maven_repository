@@ -23,6 +23,18 @@ kt_jvm_library(
 )
 
 kt_jvm_test(
+    name = "DeployJarSmokeTest",
+    size = "medium",
+    srcs = ["DeployJarSmokeTest.kt"],
+    data = glob(["*.json"]) + ["//:kramer_bin_deploy.jar"],
+    test_class = "kramer.integration.DeployJarSmokeTest",
+    deps = [
+        "@maven//com/google/truth",
+        "@maven//junit",
+    ],
+)
+
+kt_jvm_test(
     name = "FetchArtifactIntegrationTest",
     size = "large",
     srcs = ["FetchArtifactIntegrationTest.kt"],
