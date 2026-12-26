@@ -14,7 +14,7 @@
  */
 package kramer
 
-import com.github.ajalt.clikt.core.CliktCommand
+import com.github.ajalt.clikt.core.CoreCliktCommand
 import com.github.ajalt.clikt.core.ProgramResult
 import com.github.ajalt.clikt.core.requireObject
 import com.github.ajalt.clikt.parameters.arguments.argument
@@ -44,7 +44,7 @@ import java.nio.file.StandardOpenOption.CREATE
 import java.util.zip.ZipInputStream
 import kotlin.system.measureTimeMillis
 
-internal class FetchArtifactCommand : CliktCommand(name = "fetch-artifact") {
+internal class FetchArtifactCommand : CoreCliktCommand(name = "fetch-artifact") {
   internal val workspace: Path by option(
     "--workspace",
     help = "Path to the workspace to be generated."
