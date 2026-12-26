@@ -64,11 +64,18 @@ class DeployJarSmokeTest {
   /** Class file version 65 is Java 21. Bundled dependencies keep their own, older, targets. */
   @Test fun kramerClassesTargetJava21() {
     ZipFile(runfiles.resolve("kramer_bin_deploy.jar").toFile()).use { jar ->
-      DataInputStream(jar.getInputStream(jar.getEntry("kramer/KramerKt.class"))).use { classFile ->
-        classFile.readInt() // magic number
-        classFile.readUnsignedShort() // minor version
-        assertThat(classFile.readUnsignedShort()).isEqualTo(65)
-      }
+      val versions = jar.entries().asSequence()
+        .filter { it.name.startsWith("kramer/") && it.name.endsWith(".class") }
+        .associate { entry ->
+          entry.name to DataInputStream(jar.getInputStream(entry)).use { classFile ->
+            classFile.readInt() // magic number
+            classFile.readUnsignedShort() // minor version
+            classFile.readUnsignedShort() // major version
+          }
+        }
+
+      assertThat(versions).containsKey("kramer/KramerKt.class")
+      assertThat(versions.filterValues { it != 65 }).isEmpty()
     }
   }
 
