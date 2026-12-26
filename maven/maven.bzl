@@ -63,10 +63,11 @@ def _generate_maven_repository_impl(ctx):
     ctx.report_progress("Preparing maven repository")
     result = ctx.execute(args, timeout = 600, quiet = False)
     if result.return_code != 0:
-        fail("Could not generate workspace - kramer returned exit code %s: %s%s" % (
+        fail("Could not generate workspace - kramer returned exit code %s: %s%s%s" % (
             result.return_code,
             result.stderr,
             result.stdout,
+            exec.java_hint(args[0], result.stderr),
         ))
 
 _generate_maven_repository = repository_rule(

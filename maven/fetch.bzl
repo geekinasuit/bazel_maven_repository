@@ -36,11 +36,12 @@ def _fetch_artifact_impl(ctx):
     args.append(spec)
     result = ctx.execute(args, timeout = 300, quiet = False)
     if result.return_code != 0:
-        fail("Could not download %s - exit code %s:\n %s%s" % (
+        fail("Could not download %s - exit code %s:\n %s%s%s" % (
             ctx.attr.artifact,
             result.return_code,
             result.stderr,
             result.stdout,
+            exec.java_hint(args[0], result.stderr),
         ))
 
 fetch_artifact = repository_rule(
