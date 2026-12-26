@@ -11,6 +11,10 @@ def java_too_old_is_explained_test(env):
 def other_failures_get_no_hint_test(env):
     asserts.equals(env, "", exec.java_hint("/opt/jdk21/bin/java", "Could not resolve artifact"))
     asserts.equals(env, "", exec.java_hint("/opt/jdk21/bin/java", ""))
+    asserts.equals(env, "", exec.java_hint(
+        "/opt/jdk21/bin/java",
+        "Error: path \"/tmp/UnsupportedClassVersionError.json\" does not exist.",
+    ))
 
 TESTS = [
     java_too_old_is_explained_test,
