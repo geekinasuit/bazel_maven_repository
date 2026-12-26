@@ -3,13 +3,13 @@ common --enable_bzlmod
 common --noenable_workspace
 common --lockfile_mode=off
 
-build --java_runtime_version=remotejdk_17
+build --java_runtime_version=remotejdk_21
 test --test_output=errors
 
 # rules_android builds its tools, and the protobuf they use, from source: Java 17 and C++17.
 build --java_language_version=17
 build --tool_java_language_version=17
-build --tool_java_runtime_version=remotejdk_17
+build --tool_java_runtime_version=remotejdk_21
 common --enable_platform_specific_config
 build:linux --cxxopt=-std=c++17
 build:linux --host_cxxopt=-std=c++17
