@@ -29,11 +29,12 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
-      - name: Install the Android SDK components test_workspace pins
-        # Must match test_workspace's android_sdk_repository (api_level / build_tools_version).
+      - name: Install the Android SDK components the Android test workspaces need
+        # Must match test_workspace's android_sdk_repository (api_level / build_tools_version)
+        # and bzlmod_workspace's android_sdk.configure (api_level).
         # Runs before setup-java because the image's sdkmanager needs the image's default
         # (newer) JDK.
-        if: matrix.workspace.slug == 'tw'
+        if: matrix.workspace.slug == 'tw' || matrix.workspace.slug == 'bzlmod'
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
       - uses: actions/setup-java@v5

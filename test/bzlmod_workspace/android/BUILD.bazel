@@ -1,0 +1,26 @@
+load("@build_bazel_rules_android//android:rules.bzl", "android_binary", "android_library")
+
+android_library(
+    name = "library",
+    srcs = ["Greeting.java"],
+    custom_package = "android.consumer",
+    manifest = "AndroidManifest.xml",
+    resource_files = ["res/values/strings.xml"],
+    # An .aar dependency: its classes and resources must reach the binary.
+    deps = ["@maven//androidx/core"],
+)
+
+android_binary(
+    name = "app",
+    custom_package = "android.consumer",
+    manifest = "AndroidManifest.xml",
+    deps = [":library"],
+)
+
+java_test(
+    name = "AarTest",
+    srcs = ["AarTest.java"],
+    data = [":app"],
+    test_class = "AarTest",
+    deps = ["@maven//junit"],
+)

@@ -121,9 +121,28 @@ Notes:
 - `git_override` only takes effect in the root module. A module that others depend on can still
   `bazel_dep` on these rules, but every root module above it has to repeat the override until the
   rules are released to a registry.
-- `.aar` artifacts are not yet tested with bzlmod. Generated packages that contain one load
-  `@build_bazel_rules_android`, so you would also need a `bazel_dep` on `rules_android` with that
-  `repo_name`.
+- For `.aar` artifacts you also need `rules_android`, with the `repo_name` shown below, because
+  generated packages that contain one load `@build_bazel_rules_android`. See
+  `test/bzlmod_workspace` for a complete example. The Android SDK is found through
+  `ANDROID_HOME`.
+
+  ```python
+  bazel_dep(name = "rules_android", version = "0.7.3", repo_name = "build_bazel_rules_android")
+
+  android_sdk = use_extension(
+      "@build_bazel_rules_android//rules/android_sdk_repository:rule.bzl",
+      "android_sdk_repository_extension",
+  )
+  use_repo(android_sdk, "androidsdk")
+
+  register_toolchains(
+      "@androidsdk//:sdk-toolchain",
+      "@androidsdk//:all",
+  )
+  ```
+
+  `rules_android` builds its tools from source, so your `.bazelrc` also needs Java 17 and
+  C++17. `test/bzlmod_workspace/.bazelrc` has the settings CI uses.
 
 ## Supported Types
 
