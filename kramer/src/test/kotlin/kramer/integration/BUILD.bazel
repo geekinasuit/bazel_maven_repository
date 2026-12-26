@@ -18,7 +18,7 @@ kt_jvm_library(
     testonly = True,
     srcs = ["TestUtils.kt"],
     deps = [
-        "@maven//com/github/ajalt:clikt",
+        "@maven//com/github/ajalt/clikt:clikt-core-jvm",
     ],
 )
 

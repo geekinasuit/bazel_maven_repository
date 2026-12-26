@@ -1,16 +1,17 @@
 package kramer.integration
 
-import com.github.ajalt.clikt.core.CliktCommand
+import com.github.ajalt.clikt.core.CoreCliktCommand
 import com.github.ajalt.clikt.core.ProgramResult
+import com.github.ajalt.clikt.core.parse
 import java.io.ByteArrayOutputStream
 
 /**
- * Executes a non-terminating run (via [CliktCommand.parse]) which traps any exceptions and
+ * Executes a non-terminating run (via [CoreCliktCommand.parse]) which traps any exceptions and
  * reports them, returning the output print stream as a string for assertions.
  *
- * For expected-errors, call [CliktCommand.fail].]
+ * For expected-errors, call [CoreCliktCommand.fail].]
  */
-fun CliktCommand.test(args: List<String>, output: ByteArrayOutputStream): String {
+fun CoreCliktCommand.test(args: List<String>, output: ByteArrayOutputStream): String {
   println("Testing with args: [\n    ${args.joinToString("\n    ")}\n]")
   try {
     parse(args)
@@ -23,13 +24,13 @@ fun CliktCommand.test(args: List<String>, output: ByteArrayOutputStream): String
 }
 
 /**
- * Executes a non-terminating run (via [CliktCommand.parse]) asserts that the command failed
+ * Executes a non-terminating run (via [CoreCliktCommand.parse]) asserts that the command failed
  * with a ProgramResult with a non-0 exit code, and returns the output stream, throwing an
  * [AssertionError] if the program returns without error.
  *
- * For regular no-error-expected tests, call [CliktCommand.test].]
+ * For regular no-error-expected tests, call [CoreCliktCommand.test].]
  */
-fun CliktCommand.fail(args: List<String>, output: ByteArrayOutputStream): String {
+fun CoreCliktCommand.fail(args: List<String>, output: ByteArrayOutputStream): String {
   println("Testing with args: [\n    ${args.joinToString("\n    ")}\n]")
   try {
     parse(args)

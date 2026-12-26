@@ -14,8 +14,10 @@
  */
 package kramer
 
-import com.github.ajalt.clikt.core.CliktCommand
+import com.github.ajalt.clikt.core.CoreCliktCommand
+import com.github.ajalt.clikt.core.context
 import com.github.ajalt.clikt.core.findOrSetObject
+import com.github.ajalt.clikt.core.main
 import com.github.ajalt.clikt.core.subcommands
 import com.github.ajalt.clikt.parameters.options.counted
 import com.github.ajalt.clikt.parameters.options.default
@@ -49,7 +51,21 @@ fun main(vararg argv: String) {
 internal class Kramer(
   fs: FileSystem = FileSystems.getDefault(),
   private val output: PrintStream = System.out
-) : CliktCommand() {
+) : CoreCliktCommand() {
+
+  init {
+    // CoreCliktCommand leaves all of these to the program, and does nothing for them by default.
+    // The repository rules judge success by exit status, and users may point
+    // BAZEL_MAVEN_SETTINGS at a settings file.
+    context {
+      exitProcess = { status -> kotlin.system.exitProcess(status) }
+      readEnvvar = { name -> System.getenv(name) }
+      echoMessage = { _, message, newline, err ->
+        val stream = if (err) System.err else System.out
+        if (newline) stream.println(message) else stream.print(message)
+      }
+    }
+  }
 
   /** the settings overrides that might be supplied differently in different environments */
   private val settingsFile by option(

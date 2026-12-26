@@ -9,8 +9,11 @@ import java.nio.file.Paths
 
 /**
  * Runs the distributable jar the way the repository rules do, with `java -jar`. The other tests
- * load kramer's classes from the test classpath, so they cannot catch a jar that is packaged wrong.
- * Depends on network access to the maven repositories in kramer-config.json.
+ * load kramer's classes from the test classpath and call the commands in-process, so they cannot
+ * catch a jar that is packaged wrong, or how the process exits and what it reads from and writes to
+ * its environment.
+ *
+ * `generatesARepository` depends on network access to the maven repositories in kramer-config.json.
  */
 class DeployJarSmokeTest {
   private val runfiles =
@@ -18,28 +21,84 @@ class DeployJarSmokeTest {
   private val configDir = runfiles.resolve("src/test/kotlin/kramer/integration")
   private val tmpDir = Files.createTempDirectory("deploy-jar-test-")
 
+  private class Result(val exitCode: Int, val stdout: String, val stderr: String) {
+    override fun toString() = "exit code $exitCode\nstdout:\n$stdout\nstderr:\n$stderr"
+  }
+
+  private fun runJar(vararg args: String, env: Map<String, String> = emptyMap()): Result {
+    val stdout = tmpDir.resolve("stdout.log").toFile()
+    val stderr = tmpDir.resolve("stderr.log").toFile()
+    val builder = ProcessBuilder(
+      Paths.get(System.getProperty("java.home"), "bin", "java").toString(),
+      "-jar",
+      runfiles.resolve("kramer_bin_deploy.jar").toString(),
+      *args
+    )
+      .redirectOutput(stdout)
+      .redirectError(stderr)
+    builder.environment().remove("BAZEL_MAVEN_SETTINGS")
+    builder.environment().putAll(env)
+    val exitCode = builder.start().waitFor()
+    return Result(exitCode, stdout.readText(), stderr.readText())
+  }
+
   @After fun tearDown() {
     tmpDir.toFile().deleteRecursively()
   }
 
   @Test fun generatesARepository() {
-    val log = tmpDir.resolve("output.log").toFile()
-    val exitCode = ProcessBuilder(
-      Paths.get(System.getProperty("java.home"), "bin", "java").toString(),
-      "-jar",
-      runfiles.resolve("kramer_bin_deploy.jar").toString(),
+    val result = runJar(
       "--local_maven_cache=${tmpDir.resolve("cache")}",
       "--config=${configDir.resolve("kramer-config.json")}",
       "gen-maven-repo",
       "--workspace=${tmpDir.resolve("workspace")}",
       "--specification=${configDir.resolve("test-simple-config.json")}"
     )
-      .redirectErrorStream(true)
-      .redirectOutput(log)
-      .start()
-      .waitFor()
 
-    assertWithMessage(log.readText()).that(exitCode).isEqualTo(0)
-    assertThat(log.readText()).contains("Generated 1 build files in ")
+    assertWithMessage(result.toString()).that(result.exitCode).isEqualTo(0)
+    assertThat(result.stdout).contains("Generated 1 build files in ")
+  }
+
+  @Test fun badOptionExitsNonZeroAndReportsOnStderr() {
+    val result = runJar("--config=${tmpDir.resolve("missing.json")}", "gen-maven-repo")
+
+    assertWithMessage(result.toString()).that(result.exitCode).isEqualTo(1)
+    assertThat(result.stderr).contains("does not exist")
+    assertThat(result.stdout).isEmpty()
+  }
+
+  @Test fun badSubcommandOptionExitsNonZero() {
+    val result = runJar(
+      "--config=${configDir.resolve("kramer-config.json")}",
+      "gen-maven-repo",
+      "--specification=${tmpDir.resolve("missing.json")}"
+    )
+
+    assertWithMessage(result.toString()).that(result.exitCode).isEqualTo(1)
+    assertThat(result.stderr).contains("does not exist")
+  }
+
+  /** A failure raised by the command itself, after the options have parsed. */
+  @Test fun rejectedSpecificationExitsNonZero() {
+    val result = runJar(
+      "--config=${configDir.resolve("kramer-config.json")}",
+      "gen-maven-repo",
+      "--workspace=${tmpDir.resolve("workspace")}",
+      "--specification=${configDir.resolve("test-overconfigured-config.json")}"
+    )
+
+    assertWithMessage(result.toString()).that(result.exitCode).isEqualTo(1)
+    assertThat(result.stdout).contains("ERROR: Invalid config: ")
+  }
+
+  @Test fun readsSettingsFileFromEnvironment() {
+    val result = runJar(
+      "--config=${configDir.resolve("kramer-config.json")}",
+      "gen-maven-repo",
+      env = mapOf("BAZEL_MAVEN_SETTINGS" to tmpDir.resolve("missing-settings.json").toString())
+    )
+
+    assertWithMessage(result.toString()).that(result.exitCode).isEqualTo(1)
+    assertThat(result.stderr).contains("missing-settings.json")
   }
 }

@@ -14,7 +14,7 @@
  */
 package kramer
 
-import com.github.ajalt.clikt.core.CliktCommand
+import com.github.ajalt.clikt.core.CoreCliktCommand
 import com.github.ajalt.clikt.core.ProgramResult
 import com.github.ajalt.clikt.core.requireObject
 import com.github.ajalt.clikt.parameters.options.default
@@ -64,7 +64,7 @@ import kotlin.system.measureTimeMillis
 
 class GenerateMavenRepo(
   fs: FileSystem = FileSystems.getDefault()
-) : CliktCommand(name = "gen-maven-repo") {
+) : CoreCliktCommand(name = "gen-maven-repo") {
   internal val workspace: Path by option(
     "--workspace",
     help = "Path to the workspace to be generated."

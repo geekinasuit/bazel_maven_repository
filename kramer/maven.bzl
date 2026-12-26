@@ -28,7 +28,7 @@ def _maven_deps_impl(_module_ctx):
 
         # The artifact spec list.
         artifacts = {
-            "com.github.ajalt:clikt:2.7.1": {"insecure": True, "exclude": _NO_STDLIB_COMMON},
+            "com.github.ajalt.clikt:clikt-core-jvm:5.2.1": {"insecure": True},
             "com.google.errorprone:error_prone_annotations:2.52.0": {"insecure": True},
             "com.google.guava:failureaccess:1.0.3": {"insecure": True},
             "com.google.guava:guava:33.8.0-jre": {
