@@ -73,6 +73,12 @@ a repository.
 > result in any additional bazel repositories to be fetched. However, you specify .aars in your list,
 > you will need the `rules_android` to be declared in your `WORKSPACE`
 
+**The rules on this repository's `master` branch need Java 21 or later** (the releases linked above
+are older, from Square's repository). The repository rules run a Java program,
+`maven/kramer-resolve.jar`, with `$JAVA_HOME/bin/java`, or with `java` from `PATH` if `JAVA_HOME`
+is unset. With an older Java the fetch fails with `UnsupportedClassVersionError`. This is
+separate from the Java version your own code is built for.
+
 ## Using bzlmod
 
 With bzlmod, you call `maven_repository_specification()` from a module extension in your own
