@@ -1,0 +1,19 @@
+load("@build_bazel_rules_android//android:rules.bzl", "android_binary")
+load("@rules_kotlin//kotlin:android.bzl", "kt_android_library")
+
+# Helpshift's POM lists none of its dependencies, and its resources do not link without them, so
+# the app builds only if the "include" in maven.bzl works.
+kt_android_library(
+    name = "library",
+    srcs = ["Support.kt"],
+    custom_package = "android.include",
+    manifest = "AndroidManifest.xml",
+    deps = ["@maven//com/helpshift:android-helpshift-aar"],
+)
+
+android_binary(
+    name = "app",
+    custom_package = "android.include",
+    manifest = "AndroidManifest.xml",
+    deps = [":library"],
+)
