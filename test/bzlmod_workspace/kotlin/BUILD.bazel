@@ -1,0 +1,36 @@
+load("@rules_kotlin//kotlin:jvm.bzl", "kt_jvm_library", "kt_jvm_test")
+
+# Java and Kotlin in one target, with annotation processors that come from build_snippets.
+kt_jvm_library(
+    name = "graph",
+    srcs = [
+        "Engine.java",
+        "Graph.java",
+        "Vehicle.kt",
+    ],
+    deps = [
+        "@maven//com/google/auto/value",
+        "@maven//com/google/dagger",
+    ],
+)
+
+java_test(
+    name = "GraphTest",
+    srcs = ["GraphTest.java"],
+    test_class = "consumer.GraphTest",
+    deps = [
+        ":graph",
+        "@maven//com/google/truth",
+        "@maven//junit",
+    ],
+)
+
+kt_jvm_test(
+    name = "InlineFunctionTest",
+    srcs = ["InlineFunctionTest.kt"],
+    test_class = "consumer.InlineFunctionTest",
+    deps = [
+        "@maven//junit",
+        "@maven//org/jetbrains/kotlin:kotlin-test",
+    ],
+)
