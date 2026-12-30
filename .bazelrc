@@ -1,5 +1,6 @@
-# WORKSPACE-only for now; bzlmod migration is tracked separately.
-common --noenable_bzlmod
+common --enable_bzlmod
+common --noenable_workspace
+common --lockfile_mode=off
 # Same pinned Java runtime as the other workspaces; the root workspace runs no Java tests itself.
 build --java_runtime_version=remotejdk_21
 

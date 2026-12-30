@@ -40,7 +40,7 @@ import java.nio.file.Paths
  * seconds on average (which includes 2 large no-cache scenarios).
  */
 class GenerateMavenRepoIntegrationTest {
-  // The main repository's runfiles directory, which differs between WORKSPACE and bzlmod.
+  // The main repository's runfiles directory.
   private val relativeDir = "${System.getenv("TEST_WORKSPACE")!!}/src/test/kotlin"
   private val packageDir = this.javaClass.`package`!!.name.replace(".", "/")
   private val tmpDir = Files.createTempDirectory("resolution-test-")

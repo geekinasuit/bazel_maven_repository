@@ -23,10 +23,9 @@ jobs:
         # dir is where bazel runs; slug is a path-free name for cache keys.
         workspace:
           - { dir: ., slug: root }
-          - { dir: test/test_workspace, slug: tw }
           - { dir: kramer, slug: kramer }
           - { dir: test/bzlmod_workspace, slug: bzlmod }
-        # Bzlmod consumers may still be on Bazel 7, so one extra leg runs that workspace on it.
+        # Consumers may still be on Bazel 7, so one extra leg runs that workspace on it.
         include:
           - os: ubuntu-latest
             workspace: { dir: test/bzlmod_workspace, slug: bzlmod, bazel: 7.7.1 }
@@ -36,12 +35,11 @@ jobs:
       USE_BAZEL_VERSION: ${{ matrix.workspace.bazel }}
     steps:
       - uses: actions/checkout@v5
-      - name: Install the Android SDK components the Android test workspaces need
-        # Must match test_workspace's android_sdk_repository (api_level / build_tools_version)
-        # and bzlmod_workspace's android_sdk.configure (api_level).
+      - name: Install the Android SDK components the Android tests need
+        # The platform must match bzlmod_workspace's android_sdk.configure (api_level).
         # Runs before setup-java because the image's sdkmanager needs the image's default
         # (newer) JDK.
-        if: matrix.workspace.slug == 'tw' || matrix.workspace.slug == 'bzlmod'
+        if: matrix.workspace.slug == 'bzlmod'
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
       # The repository rules run maven/kramer-resolve.jar with this Java.
@@ -53,7 +51,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.m2/repository
-          key: m2-${{ runner.os }}-${{ matrix.workspace.slug }}-${{ hashFiles('**/WORKSPACE', '**/MODULE.bazel', '**/*.bzl', 'maven/kramer-resolve.jar') }}
+          key: m2-${{ runner.os }}-${{ matrix.workspace.slug }}-${{ hashFiles('**/MODULE.bazel', '**/*.bzl', 'maven/kramer-resolve.jar') }}
           restore-keys: |
             m2-${{ runner.os }}-${{ matrix.workspace.slug }}-
             m2-${{ runner.os }}-

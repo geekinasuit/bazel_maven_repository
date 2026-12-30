@@ -17,7 +17,7 @@ Prerelease: `2.0.0-alpha-5`
 **[Table of Contents](http://tableofcontent.eu)**
 
   * [Overview](#overview)
-  * [Using bzlmod](#using-bzlmod)
+  * [Setup](#setup)
   * [Supported Types](#supported-types)
   * [Inter-artifact dependencies](#inter-artifact-dependencies)
   * [Coordinate Translation](#coordinate-translation)
@@ -32,7 +32,7 @@ Prerelease: `2.0.0-alpha-5`
 - [Limitations](#limitations)
   * [Other Usage Notes](#other-usage-notes)
     + [Caches](#caches)
-    + [Clogged WORKSPACE files](#clogged-workspace-files)
+    + [Long artifact lists](#long-artifact-lists)
     + [Kotlin](#kotlin)
   * [License](#license)
 
@@ -41,20 +41,10 @@ Prerelease: `2.0.0-alpha-5`
 ## Overview
 
 **Bazel Rules for Maven Repositories** allow the specification of a list of artifacts which
-constitute maven repository's universe of deps, and exposes these artifacts via a bazel *external workspace*.  The name of the repository specification rule becomes the repository name in Bazel.
+constitute maven repository's universe of deps, and exposes these artifacts via a bazel *external repository*.  The name of the repository specification rule becomes the repository name in Bazel.
 For instance the following specification:
  
 ```python
-MAVEN_REPOSITORY_RULES_VERSION = "1.2.0"
-MAVEN_REPOSITORY_RULES_SHA = "9e23155895d2bfc60b35d2dfd88c91701892a7efba5afacdf00cebc0982229fe"
-http_archive(
-    name = "maven_repository_rules",
-    urls = ["https://github.com/square/bazel_maven_repository/archive/%s.zip" % MAVEN_REPOSITORY_RULES_VERSION],
-    type = "zip",
-    strip_prefix = "bazel_maven_repository-%s" % MAVEN_REPOSITORY_RULES_VERSION,
-    sha256 = MAVEN_REPOSITORY_RULES_SHA,
-)
-load("@maven_repository_rules//maven:maven.bzl", "maven_repository_specification")
 maven_repository_specification(
     name = "maven",
     artifacts = {
@@ -69,21 +59,20 @@ maven_repository_specification(
 Dependency versions are resolved in the single artifact list.  Only one version is permitted within
 a repository.
 
-> Note: bazel_maven_repository has no workspace dependencies, so adding it to your project will not
-> result in any additional bazel repositories to be fetched. However, you specify .aars in your list,
-> you will need the `rules_android` to be declared in your `WORKSPACE`
+These rules are set up through `MODULE.bazel` (see [Setup](#setup)). **`WORKSPACE` files are no longer
+supported.** If you need them, use commit `c21f462c227818b9e3f47a27dcf2839264b5ce79` with Bazel 7.7.1
+([instructions](https://github.com/geekinasuit/bazel_maven_repository/blob/c21f462c227818b9e3f47a27dcf2839264b5ce79/README.md)),
+or the older releases linked above, from Square's repository.
 
 **The rules on this repository's `master` branch need Java 21 or later** (the releases linked above
-are older, from Square's repository). The repository rules run a Java program,
+are older). The repository rules run a Java program,
 `maven/kramer-resolve.jar`, with `$JAVA_HOME/bin/java`, or with `java` from `PATH` if `JAVA_HOME`
 is unset. With an older Java the fetch fails with `UnsupportedClassVersionError`. This is
 separate from the Java version your own code is built for.
 
-## Using bzlmod
+## Setup
 
-With bzlmod, you call `maven_repository_specification()` from a module extension in your own
-repository. The function and its arguments are the same as above, and so are the `@maven//...`
-labels.
+Call `maven_repository_specification()` from a module extension in your own repository.
 
 `MODULE.bazel`:
 
@@ -423,7 +412,7 @@ includes `:dagger` as a dep, the specification rule also should include a
 `dependency_target_substitution`, to ensures that the inferred rules in the generated
 `com/google/dagger/BUILD` file consume `:dagger_api` instead of the wrapper replacement target, or
 use `include` and `exclude` statements on the `com.google.dagger:dagger-compiler` artifact to have
-it depend on the now-renamed target (see the test/test_workspace for an example of this)
+it depend on the now-renamed target (see `test/bzlmod_workspace/maven.bzl` for an example of this)
 
 ```python
 maven_repository_specification(
@@ -450,8 +439,8 @@ invoke annotation processing and generate any dagger-generated code. A similar p
 used for [AutoFactory and AutoValue](http://github.com/google/auto), configuring kotlinc 
 plugins, etc.
 
-Such snippet constants can be extracted into .bzl files and imported to keep the WORKSPACE file
-tidy. In the future some standard templates may be offered by this project, but not until deps
+Such snippet constants can be extracted into .bzl files of their own and loaded, to keep the
+artifact list tidy. In the future some standard templates may be offered by this project, but not until deps
 validation is available, as it would be too easy to have templates' deps lists go out of date as
 versions bumped, if no other validation prevented it or notified about it.
 
@@ -495,7 +484,7 @@ Because of the nature of bazel repository/workspace operation, updating the list
 invalidates the analysis cache, and force a re-run of workspace operations (and possibly reduce
 incrementality of the next build).  As of 2.0, the workspace generation is drastically faster.
 
-### Clogged WORKSPACE files
+### Long artifact lists
 
 It may make sense, if one's maven universe gets big, to extract the list of artifacts into a 
 constant in a separate file (e.g. `maven_artifacts.bzl`) and import it.
