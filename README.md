@@ -132,7 +132,7 @@ Notes:
   `ANDROID_HOME`.
 
   ```python
-  bazel_dep(name = "rules_android", version = "0.7.3", repo_name = "build_bazel_rules_android")
+  bazel_dep(name = "rules_android", version = "0.8.1", repo_name = "build_bazel_rules_android")
 
   android_sdk = use_extension(
       "@build_bazel_rules_android//rules/android_sdk_repository:rule.bzl",
