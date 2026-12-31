@@ -30,6 +30,8 @@ DEFAULT_JETIFIER_EXCLUDED_ARTIFACTS = [
 ]
 
 BUILD_FILE_CONTENT = """
+load("@rules_java//java:defs.bzl", "java_binary", "java_import")
+
 java_import(
     name = "jetifier_standalone_jars",
     jars = glob(["lib/*.jar"]),

@@ -3,6 +3,8 @@
 load("@maven_repository_rules//maven:maven.bzl", "maven_repository_specification")
 
 _AUTO_VALUE_BUILD_SNIPPET_WITH_PLUGIN = """
+load("@rules_java//java:defs.bzl", "java_library", "java_plugin")
+
 java_library(
    name = "value",
    exports = [":auto-value-annotations"],
@@ -26,6 +28,8 @@ java_plugin(
 # ":dagger" is a wrapper that also applies the annotation processor. The processor itself depends on
 # dagger, so dependency_target_substitutes points it at ":dagger-api" instead, to avoid a cycle.
 _DAGGER_BUILD_SNIPPET_WITH_PLUGIN = """
+load("@rules_java//java:defs.bzl", "java_library", "java_plugin")
+
 java_library(
    name = "dagger",
    exports = [":dagger-api"],

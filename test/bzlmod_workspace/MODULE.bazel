@@ -7,6 +7,7 @@ local_path_override(
     path = "../..",
 )
 
+bazel_dep(name = "rules_java", version = "9.3.0")
 bazel_dep(name = "rules_kotlin", version = "2.5.0")
 
 # Generated packages for .aar artifacts load @build_bazel_rules_android, so the name is required.

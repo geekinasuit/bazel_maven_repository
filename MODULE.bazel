@@ -1,9 +1,10 @@
 module(
     name = "maven_repository_rules",
     version = "0.0.0",
-    # The rules use the built-in JavaInfo symbol, which Bazel 9 removed.
-    bazel_compatibility = ["<9.0.0"],
 )
+
+bazel_dep(name = "rules_java", version = "9.1.0")
+bazel_dep(name = "rules_shell", version = "0.10.0", dev_dependency = True)
 
 # jvm.bzl refers to the jetifier tool by label, so it must be visible to this module.
 jetifier = use_extension("//maven:extensions.bzl", "jetifier")

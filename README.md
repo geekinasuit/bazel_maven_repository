@@ -107,7 +107,7 @@ maven_deps = module_extension(implementation = _maven_deps_impl)
 
 Notes:
 
-- Bazel 9 is not supported yet. CI tests this with Bazel 7.7.1 and 8.9.0.
+- CI tests this with Bazel 7.7.1, 8.9.0 and 9.4.0.
 - Call `maven_repository_specification()` once per module extension. For a second repository,
   write a second extension.
 - Don't give the `bazel_dep` a different `repo_name`: the generated `BUILD` files load the rules
@@ -383,11 +383,13 @@ java_test(
 ```
 
 More complex use-cases are possible, such as adding substitute targets with annotation processing
-`java_plugin` targets and exports.  An example with Dagger would look like this (with the basic rule
-imports assumed):
+`java_plugin` targets and exports.  An example with Dagger would look like this. From Bazel 9 on,
+the Java rules must be loaded; add a `bazel_dep` on `rules_java` to your own `MODULE.bazel` for that:
 
 ```python
 DAGGER_PROCESSOR_SNIPPET = """
+load("@rules_java//java:defs.bzl", "java_library", "java_plugin")
+
 # use this target
 java_library(name = "dagger", exports = [":dagger_api"], exported_plugins = [":dagger_plugin"])
 
