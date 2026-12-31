@@ -11,6 +11,7 @@
 # or implied. See the License for the specific language governing permissions and limitations under
 # the License.
 
+load("@rules_java//java:defs.bzl", "JavaInfo")
 load(":jetifier.bzl", "jetify_jar")
 
 # Description:

@@ -12,6 +12,7 @@
 # the License.
 #
 
+load("@rules_java//java:defs.bzl", "java_binary")
 load("@rules_kotlin//kotlin:core.bzl", "define_kt_toolchain")
 
 # Without this, rules_kotlin compiles for Java 1.8. Registered in MODULE.bazel.

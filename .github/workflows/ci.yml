@@ -25,8 +25,10 @@ jobs:
           - { dir: ., slug: root }
           - { dir: kramer, slug: kramer }
           - { dir: test/bzlmod_workspace, slug: bzlmod }
-        # Consumers may still be on Bazel 7, so one extra leg runs that workspace on it.
+        # Consumers may still be on Bazel 7 or 8, so extra legs run that workspace on them.
         include:
+          - os: ubuntu-latest
+            workspace: { dir: test/bzlmod_workspace, slug: bzlmod, bazel: 8.9.0 }
           - os: ubuntu-latest
             workspace: { dir: test/bzlmod_workspace, slug: bzlmod, bazel: 7.7.1 }
     runs-on: ${{ matrix.os }}
