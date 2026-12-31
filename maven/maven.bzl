@@ -19,11 +19,7 @@ load(":jvm.bzl", "raw_jvm_import")
 load(":fetch.bzl", "fetch_artifact")
 load(":sets.bzl", "sets")
 load(":exec.bzl", "exec")
-load(
-    ":jetifier.bzl",
-    "DEFAULT_JETIFIER_EXCLUDED_ARTIFACTS",
-    "jetifier_init",
-)
+load(":jetifier.bzl", "DEFAULT_JETIFIER_EXCLUDED_ARTIFACTS")
 
 #enum
 artifact_config_properties = struct(
@@ -166,7 +162,8 @@ def maven_jvm_artifact(artifact, packaging = "jar", visibility = ["//visibility:
     )
 
 # Description:
-#   Generates the bazel repo and download logic for each artifact (and repository URL prefixes) in the WORKSPACE
+#   Generates the bazel repo and download logic for each artifact (and repository URL prefixes). Call it from a
+#   module extension; see README.md.
 #   Makes a bazel repository out of the artifacts supplied, downloading them into a well-ordered repository structure,
 #   targets (by default, including name mangling).
 #
@@ -223,10 +220,6 @@ def maven_repository_specification(
         # Add a BUILD file in the root of the workspace, with alias targets to mirror the addressing
         # approach of rules_jvm_external
         generate_rules_jvm_compatability_targets = False):
-    # Define repository rule for the jetifier tooling. It may end up unused, but the repo needs to
-    # be defined.
-    jetifier_init()
-
     if len(repository_urls) == 0:
         fail("You must specify at least one repository root url.")
     if len(artifacts) == 0:

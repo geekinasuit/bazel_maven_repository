@@ -6,7 +6,7 @@ the repository and sending a pull request.
 
 When submitting code, please make every effort to follow existing conventions
 and style in order to keep the code as readable as possible. Please also make
-sure your code passes the test workspace by running `cd test/test_workspace && bazel test //...`.
+sure your code passes the tests in `test/bzlmod_workspace`, by running `bazel test //...` there.
 
 Before your code can be accepted into the project you must also sign the
 [Individual Contributor License Agreement (CLA)][1].

@@ -1,4 +1,4 @@
-# This workspace covers bzlmod consumers, so WORKSPACE is off: nothing may resolve through it.
+# Bazel 7, which CI also runs this workspace on, still reads WORKSPACE files by default.
 common --enable_bzlmod
 common --noenable_workspace
 common --lockfile_mode=off

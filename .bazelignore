@@ -1,4 +1,3 @@
 test/bzlmod_workspace
-test/test_workspace
 kramer
 user.bazelrc
